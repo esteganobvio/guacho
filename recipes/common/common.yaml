@@ -7,8 +7,6 @@ modules:
   - type: dnf
     repos:
       files:
-        # Docker repo
-        - https://download.docker.com/linux/fedora/docker-ce.repo
         # Tailscale
         - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
         # Terra repo (swaylock-effects, noctalia)
@@ -55,12 +53,6 @@ modules:
         - zoxide
         - openrgb-udev-rules
         - system-config-printer
-        # Docker
-        - docker-ce
-        - docker-ce-cli
-        - containerd.io
-        - docker-buildx-plugin
-        - docker-compose-plugin
         # user tools
         - ghostty
         - mpv

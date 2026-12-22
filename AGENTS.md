@@ -4,8 +4,8 @@ Fedora OSTree images built with [BlueBuild](https://blue-build.org/). The repo i
 
 ## Build commands
 - Validate a recipe first: `bluebuild validate recipes/<recipe>.yaml`
-- Local build: `bluebuild build recipes/<recipe>.yaml --verbose` (requires docker)
-- Local chunked build (matches CI's `build_chunked_oci: true`): `bluebuild build --build-chunked-oci recipes/<recipe>.yaml`
+- Local build: `BB_BUILD_DRIVER=podman bluebuild build recipes/<recipe>.yaml --verbose`
+- Local chunked build (matches CI's `build_chunked_oci: true`): `BB_BUILD_DRIVER=podman bluebuild build --build-chunked-oci recipes/<recipe>.yaml`
 - Rebase this machine onto the local build: `bluebuild switch`
 - CI: pushing non-`.md` files triggers `.github/workflows/build.yml`. **The `recipe:` matrix in that file is the only list of built images — commented entries are disabled. Any new recipe must be added to the matrix or it will never build.**
 - `image-version` in a recipe becomes the image tags (`:latest`, `:<version>`, `:<date>`, `:<date>-<version>`).
@@ -24,6 +24,7 @@ Fedora OSTree images built with [BlueBuild](https://blue-build.org/). The repo i
 - The `greetd` user is created by the Fedora `greetd` package (sysusers); keep `user = "greetd"` in the greetd config.
 - Verify a published image: `cosign verify --key cosign.pub ghcr.io/esteganobvio/guacho-sway:latest`. `cosign.key` is gitignored — never commit signing secrets.
 - Never add packages that require a reboot to recipes.
+- BlueBuild auto-detects the build driver and its `docker` driver is deprecated; chunked builds (Chunkah) require podman. Pin `BB_BUILD_DRIVER=podman` or `--build-driver podman` instead of relying on detection.
 
 ## Manual rebase (existing hardware)
 See README for the full sequence: rebase to the **unsigned** image (`ostree-unverified-registry:ghcr.io/esteganobvio/<image>:latest`), reboot, rebase to the **signed** image (`ostree-image-signed:docker://ghcr.io/esteganobvio/<image>:latest`), reboot.
