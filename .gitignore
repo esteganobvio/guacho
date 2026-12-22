@@ -7,3 +7,4 @@ cosign.private
 *.iso-CHECKSUM
 /.bluebuild-scripts_*
 .opencode/
+.pi/
